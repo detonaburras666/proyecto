@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Club</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="login-screen">
+        <div class="login-box">
+            <h2>UNETE A LA FAMILIA</h2>
+            <form id="formulario-login">
+                <div class="user-box">
+                    <input type="email" id="email" name="email" required>
+                    <label>Correo electrónico</label>
+                </div>
+                <div class="user-box">
+                    <input type="password" id="password" name="password" required>
+                    <label>Password</label>
+                </div>
+                <div id="register-fields" style="display: none;">
+                    <div class="user-box">
+                        <input type="text" id="username" name="username">
+                        <label>Nombre de usuario</label>
+                    </div>
+                </div>
+                <button type="submit" id="btn-submit" class="btn-submit">
+                    INICIAR SESIÓN
+                </button>
+                <button type="button" id="btn-toggle-register" class="btn-submit" style="background: #222; border: 1px solid #ff0055; margin-left: 10px;">
+                    REGISTRARSE
+                </button>
+            </form>
+            <p class="footer-text" id="login-note">Ingresa con tu correo y contraseña. Si no tienes cuenta, presiona REGISTRARSE.</p>
+            <div id="message-box" style="margin-top: 12px; color: #fff; font-size: 0.95rem;"></div>
+        </div>
+    </div>
+
+    <div id="main-content">
+        <div class="header">
+            <h1>El Club</h1>
+            <p>SIEMPRE PXXR</p>
+        </div>
+
+        <div class="navbar">
+            <div class="nav-links">
+                <a href="#"><button>INICIO</button></a>
+                <a href="#consultar"><button>CONSULTAR</button></a>
+                <a href="#noticias"><button>NOTICIAS</button></a>
+                <a href="#pilares"><button>PILARES</button></a>
+                <button id="btn-logout" style="background: transparent; border: 1px solid #ff0055; color: #fff;">CERRAR SESIÓN</button>
+            </div>
+        </div>
+
+        <div class="layout">
+            <div class="main">
+                <h2>Freestyle Lovers</h2>
+                <p class="main-subtitle">Aquí se reúnen los amantes a las batallas. Elige tu zona activa abajo:</p>
+
+                <div class="zones-grid">
+                    <div class="zone-card">
+                        <div class="zone-info">
+                            <div class="zone-name">MANAGUA</div>
+                            <p class="zone-details">Fecha: <strong>Cada Fin de Semana</strong> | Hora: <strong>4:00 PM</strong><br>Lugar: <strong>Metrocentro</strong></p>
+                        </div>
+                        <div class="battle-actions">
+                            <button class="btn-action" id="btn-part-managua" onclick="toggleOption('btn-part-managua', 'active-participar')">Participar</button>
+                            <button class="btn-action" id="btn-ver-managua" onclick="toggleOption('btn-ver-managua', 'active-ver')">Ver</button>
+                        </div>
+                    </div>
+
+                    <div class="zone-card">
+                        <div class="zone-info">
+                            <div class="zone-name">LEÓN</div>
+                            <p class="zone-details">Fecha: <strong>Cada Fin de Semana</strong> | Hora: <strong>3:30 PM</strong><br>Lugar: <strong>Cancha 23 de Julio</strong></p>
+                        </div>
+                        <div class="battle-actions">
+                            <button class="btn-action" id="btn-part-leon" onclick="toggleOption('btn-part-leon', 'active-participar')">Participar</button>
+                            <button class="btn-action" id="btn-ver-leon" onclick="toggleOption('btn-ver-leon', 'active-ver')">Ver</button>
+                        </div>
+                    </div>
+
+                    <div class="zone-card">
+                        <div class="zone-info">
+                            <div class="zone-name">CHINANDEGA</div>
+                            <p class="zone-details">Fecha: <strong>Cada Fin de Semana</strong> | Hora: <strong>4:00 PM</strong><br>Lugar: <strong>Plaza de la Cultura</strong></p>
+                        </div>
+                        <div class="battle-actions">
+                            <button class="btn-action" id="btn-part-china" onclick="toggleOption('btn-part-china', 'active-participar')">Participar</button>
+                            <button class="btn-action" id="btn-ver-china" onclick="toggleOption('btn-ver-china', 'active-ver')">Ver</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar">
+                <h3>Eventos</h3>
+                <div class="event-highlight">
+                    <span class="event-date-title">Evento el día: 19 de Noviembre de 2026</span>
+                    <p class="event-text">
+                        Tenés que caer a este evento masivo donde todos los municipios activos van a estar presentes tirando barras en el mismo suelo. Trae a tus homies, a tus mascotas, al gato que tenés enterrado en el cementerio o a tu abuela enferma, porque de fijo van a revivir y salir sintiéndose mejor con el nivel que habrá. Se va a armar la de verdad con invitados especiales rompiendo el micrófono y una lluvia de premios reales para la ganga: camisetas, zapatos de calidad, accesorios pesados como aretes y brazaletes, gorras y stickers exclusivos para que personalicés la bicicleta o la patineta. Nadie se queda fuera.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Municipios Activos</h2>
+            <div class="productos">
+                <div class="card">
+                    <button>LEÓN</button>
+                </div>
+                <div class="card">
+                    <button>CHINANDEGA</button>
+                </div>
+                <div class="card">
+                    <button>MANAGUA</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="consultar">
+            <h2>Consultar Soporte / Inscripciones</h2>
+            <div class="consultar-box">
+                <div class="phone-tag">
+                    +505 8888-8888 <span class="tigo">TIGO</span>
+                </div>
+                <div class="phone-tag">
+                    +505 7777-7777 <span class="claro">CLARO</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="noticias">
+            <h2>Noticias del Gremio</h2>
+            <div class="productos">
+                <div class="card" style="text-align: left; padding: 20px;">
+                    <h4 style="margin: 0 0 10px 0; color: #ff0055;">Próxima Fecha Confirmada</h4>
+                    <p style="font-size: 0.9rem; margin: 0;">Se arman los cyphers callejeros este fin de semana. Atento a las llaves de inscripción.</p>
+                </div>
+                <div class="card" style="text-align: left; padding: 20px;">
+                    <h4 style="margin: 0 0 10px 0; color: #ff0055;">Nuevos Premios</h4>
+                    <p style="font-size: 0.9rem; margin: 0;">El primer lugar de la tabla mensual se lleva efectivo y merch exclusiva de El Club.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="pilares">
+            <h2>Pilares del Hip Hop</h2>
+            <div class="pilares-grid">
+
+                <div class="pilar-card">
+                    <h3>2Pac</h3>
+                    <div class="pilar-img-container">
+                        <img src="tupac.jpg" alt="2Pac">
+                    </div>
+                    <ul>
+                        <li><strong>Nombre real:</strong> Lesane Parish Crooks (Tupac Amaru Shakur)</li>
+                        <li><strong>Nacimiento:</strong> 16 de junio de 1971</li>
+                        <li><strong>País natal:</strong> Estados Unidos</li>
+                        <li><strong>Inicio en el rap:</strong> 15 años (escribiendo bajo el alias MC New York)</li>
+                        <li><strong>Edad en la que pegó:</strong> 20 años (con su álbum debut '2Pacalypse Now' en 1991)</li>
+                        <li><strong>Fallecimiento:</strong> 13 de septiembre de 1996 (A los 25 años, asesinado en un tiroteo desde un vehicle en Las Vegas)</li>
+                    </ul>
+                    <div class="pilar-frase">"Vivió rápido como un poeta de la calle, marcando al mundo con sus cicatrices antes de que las balas lo hicieran eterno."</div>
+                </div>
+
+                <div class="pilar-card">
+                    <h3>The Notorious B.I.G.</h3>
+                    <div class="pilar-img-container">
+                        <img src="biggie.jpg" alt="Biggie">
+                    </div>
+                    <ul>
+                        <li><strong>Nombre real:</strong> Christopher George Latore Wallace</li>
+                        <li><strong>Nacimiento:</strong> 21 de mayo de 1972</li>
+                        <li><strong>País natal:</strong> Estados Unidos</li>
+                        <li><strong>Inicio en el rap:</strong> 17 años (rapeando en las esquinas de Brooklyn)</li>
+                        <li><strong>Edad en la que pegó:</strong> 22 años (con el icónico álbum 'Ready to Die' en 1994)</li>
+                        <li><strong>Fallecimiento:</strong> 9 de marzo de 1997 (A los 24 años, asesinado en un tiroteo en Los Ángeles)</li>
+                    </ul>
+                    <div class="pilar-frase">"El rey de Nueva York que convirtió sus historias de esquina en pura poesía pesada y flows inolvidables."</div>
+                </div>
+
+                <div class="pilar-card">
+                    <h3>Eminem</h3>
+                    <div class="pilar-img-container">
+                        <img src="eminem.jpg" alt="Eminem">
+                    </div>
+                    <ul>
+                        <li><strong>Nombre real:</strong> Marshall Bruce Mathers III</li>
+                        <li><strong>Nacimiento:</strong> 17 de octubre de 1972</li>
+                        <li><strong>País natal:</strong> Estados Unidos</li>
+                        <li><strong>Inicio en el rap:</strong> 14 años (en batallas de freestyle clandestinas en Detroit)</li>
+                        <li><strong>Edad en la que pegó:</strong> 26 años (con el bombazo mundial de 'The Slim Shady LP' en 1999)</li>
+                        <li><strong>Estado:</strong> Activo</li>
+                    </ul>
+                    <div class="pilar-frase">"Un Dios del rap que usó la rabia y el lápiz para destruir prejuicios y coronarse en lo más alto del juego."</div>
+                </div>
+
+                <div class="pilar-card">
+                    <h3>MF DOOM</h3>
+                    <div class="pilar-img-container">
+                        <img src="DOOM.jpg" alt="MF DOOM">
+                    </div>
+                    <ul>
+                        <li><strong>Nombre real:</strong> Daniel Dumile</li>
+                        <li><strong>Nacimiento:</strong> 9 de enero de 1971</li>
+                        <li><strong>País natal:</strong> Reino Unido (crecido en Nueva York)</li>
+                        <li><strong>Inicio en el rap:</strong> 17 años (en el grupo KMD como Zev Love X)</li>
+                        <li><strong>Edad en la que pegó:</strong> 28 años (cuando adoptó la identidad de MF DOOM en 1999)</li>
+                        <li><strong>Fallecimiento:</strong> 31 de octubre de 2020 (A los 49 años, por complicaciones de salud)</li>
+                    </ul>
+                    <div class="pilar-frase">"Solía usar una máscara de metal, pero nunca dejó de ser él mismo sin ella; tu villano favorito del underground."</div>
+                </div>
+
+                <div class="pilar-card">
+                    <h3>Canserbero</h3>
+                    <div class="pilar-img-container">
+                        <img src="canserbero.jpg" alt="Canserbero">
+                    </div>
+                    <ul>
+                        <li><strong>Nombre real:</strong> Tyrone José González Oramas</li>
+                        <li><strong>Nacimiento:</strong> 11 de marzo de 1988</li>
+                        <li><strong>País natal:</strong> Venezuela</li>
+                        <li><strong>Inicio en el rap:</strong> 11 años (tras tragedias familiares que marcaron su lírica)</li>
+                        <li><strong>Edad en la que pegó:</strong> 22 años (con el lanzamiento de su álbum 'Vida' en 2010)</li>
+                        <li><strong>Fallecimiento:</strong> 20 de enero de 2015 (A los 26 años, trágicamente asesinado en Maracay)</li>
+                    </ul>
+                    <div class="pilar-frase">"El guardián del breakdown lírico, el que pensaba en voz alta y prefirió no callar aunque el mundo temblara."</div>
+                </div>
+
+                <div class="pilar-card">
+                    <h3>Lil Supa</h3>
+                    <div class="pilar-img-container">
+                        <img src="supa.jpg" alt="Lil Supa">
+                    </div>
+                    <ul>
+                        <li><strong>Nombre real:</strong> Marlon Morales</li>
+                        <li><strong>Nacimiento:</strong> 26 de mayo de 1985</li>
+                        <li><strong>País natal:</strong> Venezuela</li>
+                        <li><strong>Inicio en el rap:</strong> 15 años (vinculado también al breakdance y al graffiti)</li>
+                        <li><strong>Edad en la que pegó:</strong> 23 años (con el clásico 'MadZilla' en 2008 junto a Canserbero)</li>
+                        <li><strong>Estado:</strong> Activo</li>
+                    </ul>
+                    <div class="pilar-frase">"La encarnación viva del respeto y el estilo serio, manteniendo los cimientos del rap hispano crudos y puros."</div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="footer">
+            <button>Perder hoy es la razón para ganar mañana</button>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
